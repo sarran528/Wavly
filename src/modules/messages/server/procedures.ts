@@ -1,0 +1,36 @@
+import {z} from "zod";
+
+import {baseProcedure, createTRPCRouter} from "@/trpc/init";
+import {inngest} from "@/inngest/client";
+import {prisma} from "@/lib/db";
+
+export const messagesRouter = createTRPCRouter({
+    getMany: baseProcedure
+    .input(
+            z.object({
+            projectId: z.string().min(1, {message: "Project ID is required"}),
+        }),
+    )
+    .query(async (
+        { input }
+    ) => {
+        const messages = await prisma.message.findMany({
+            where: {
+                projectId: input.projectId,
+            },
+            include: {
+                fragment: true,
+            },
+            orderBy: {
+                updatedAt: "asc",
+            },
+        });
+        return messages;
+    }),
+      
+    create: baseProcedure
+        .input(
+            z.object({
+            value: z.string()
+             .min(1, { message: "Value is required"})
+            .max(10000, { message: "Value must be less than 100 characters" }),

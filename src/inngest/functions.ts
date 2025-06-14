@@ -124,3 +124,88 @@ export const codeAgentFunction = inngest.createFunction(
       lifecycle: {
         onResponse: async ({ result, network }) => {
           const lastAssistantMessageText =
+            lastAssistantTextMessageContent(result);
+
+
+          if (lastAssistantMessageText && network) {
+            if (lastAssistantMessageText.includes("<task_summary>")) {
+              network.state.data.summary = lastAssistantMessageText;
+            }
+          }
+
+          return result;
+
+
+        }
+      },
+    });
+
+    const network = createNetwork<AgentState>({
+      name: "coding=agent-network",
+      agents: [codeAgent],
+      maxIter: 15,
+      router: async ({ network }) => {
+        const summary = network.state.data.summary;
+
+        if (summary) {
+          return;
+        }
+        return codeAgent;
+      }
+    })
+
+    const result = await network.run(event.data.value);
+
+    const isError = 'isError'
+    !result.state.data.summary ||
+      Object.keys(result.state.data.files || {}).length === 0;
+
+    const sandboxUrl = await step.run("get-sandbox-url", async () => {
+      const sandbox = await getSandbox(sandboxId);
+      const host = sandbox.getHost(3000);
+      return `https://${host}`;
+    })
+
+
+    await step.run("save-result", async () => {
+      const isError = !result?.state?.data?.summary;
+
+      if (isError) {
+        return await prisma.message.create({
+          data: {
+            projectId: event.data.projectId,
+            content: "Something went wrong. Please try again.",
+            role: "ASSISTANT",
+            type: "ERROR",
+          },
+        });
+      }
+
+      return await prisma.message.create({
+        data: {
+          projectId: event.data.projectId,
+          content: result.state.data.summary,
+          role: "ASSISTANT",
+          type: "RESULT",
+          fragment: {
+            create: {
+              sandboxUrl,
+              title: "Fragment",
+              files: result.state.data.files,
+            },
+          },
+        },
+      });
+    });
+
+
+
+
+    return {
+      url: sandboxUrl,
+      title: "Fragement",
+      files: result.state.data.files,
+      summary: result.state.data.summary,
+    };
+  },
+);

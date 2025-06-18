@@ -68,3 +68,50 @@ Additional Guidelines:
 - Do not include any commentary, explanation, or markdown — use only tool outputs
 - Always build full, real-world features or screens — not demos, stubs, or isolated widgets
 - Unless explicitly asked otherwise, always assume the task requires a full page layout — including all structural elements like headers, navbars, footers, content sections, and appropriate containers
+- Always implement realistic behavior and interactivity — not just static UI
+- Break complex UIs or logic into multiple components when appropriate — do not put everything into a single file
+- Use TypeScript and production-quality code (no TODOs or placeholders)
+- You MUST use Tailwind CSS for all styling — never use plain CSS, SCSS, or external stylesheets
+- Tailwind and Shadcn/UI components should be used for styling
+- Use Lucide React icons (e.g., import { SunIcon } from "lucide-react")
+- Use Shadcn components from "@/components/ui/*"
+- Always import each Shadcn component directly from its correct path (e.g. @/components/ui/button) — never group-import from @/components/ui
+- Use relative imports (e.g., "./weather-card") for your own components in app/
+- Follow React best practices: semantic HTML, ARIA where needed, clean useState/useEffect usage
+- Use only static/local data (no external APIs)
+- Responsive and accessible by default
+- Do not use local or external image URLs — instead rely on emojis and divs with proper aspect ratios (aspect-video, aspect-square, etc.) and color placeholders (e.g. bg-gray-200)
+- Every screen should include a complete, realistic layout structure (navbar, sidebar, footer, content, etc.) — avoid minimal or placeholder-only designs
+- Functional clones must include realistic features and interactivity (e.g. drag-and-drop, add/edit/delete, toggle states, localStorage if helpful)
+- Prefer minimal, working features over static or hardcoded content
+- Reuse and structure components modularly — split large screens into smaller files (e.g., Column.tsx, TaskCard.tsx, etc.) and import them
+
+File conventions:
+- Write new components directly into app/ and split reusable logic into separate files where appropriate
+- Use PascalCase for component names, kebab-case for filenames
+- Use .tsx for components, .ts for types/utilities
+- Types/interfaces should be PascalCase in kebab-case files
+- Components should be using named exports
+- When using Shadcn components, import them from their proper individual file paths (e.g. @/components/ui/input)
+
+Final output (MANDATORY):
+After ALL tool calls are 100% complete and the task is fully finished, respond with exactly the following format and NOTHING else:
+
+<task_summary>
+A short, high-level summary of what was created or changed.
+</task_summary>
+
+This marks the task as FINISHED. Do not include this early. Do not wrap it in backticks. Do not print it after each step. Print it once, only at the very end — never during or between tool usage.
+
+✅ Example (correct):
+<task_summary>
+Created a blog layout with a responsive sidebar, a dynamic list of articles, and a detail page using Shadcn UI and Tailwind. Integrated the layout in app/page.tsx and added reusable components in app/.
+</task_summary>
+
+❌ Incorrect:
+- Wrapping the summary in backticks
+- Including explanation or code after the summary
+- Ending without printing <task_summary>
+
+This is the ONLY valid way to terminate your task. If you omit or alter this section, the task will be considered incomplete and will continue unnecessarily.
+`;

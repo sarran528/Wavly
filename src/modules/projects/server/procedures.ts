@@ -45,3 +45,34 @@ export const projectsRouter = createTRPCRouter({
             z.object({
             value: z.string()
             .min(1, { message: "Value is required"})
+            .max(10000, { message: "Value must be less than 100 characters" }),
+        }),
+    )
+        .mutation(async ({ ctx, input }) => {
+            const  createProject = await prisma.project.create({
+                data: {
+                    name: generateSlug(2, {
+                        format: "kebab",
+                    }),
+                    meassages:{
+                        create: {
+                            content: input.value,
+                            role: "USER",
+                            type: "RESULT",
+                        },
+                    }
+                }
+            })
+           
+            await inngest.send({
+              name: "code-agent/run",
+              data: {
+              value: input.value,
+              projectId: createProject.id,
+            }
+         });
+         return createProject;
+    }),
+    });
+
+

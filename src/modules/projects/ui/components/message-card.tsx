@@ -58,3 +58,44 @@ const AssistantMessage = ({
         </div>
     );
 };
+
+
+interface MessagesCardProps {
+    content: string;
+    role: MessageRole;
+    fragment: Fragment | null;
+    createdAt: Date;
+    isActiveFragment: boolean;
+    onFragmentClick: (fragment: Fragment) => void;
+    type: MessageType;
+    };
+
+export const MessagesCard = ({
+    content,
+    role,
+    fragment,
+    createdAt,
+    isActiveFragment,
+    onFragmentClick,
+    type,
+}: MessagesCardProps) => {
+    if (role === "ASSISTANT") {
+        return (
+            <AssistantMessage
+            content={content}
+            fragment={fragment}
+            createdAt={createdAt}
+            isActiveFragment={isActiveFragment}
+            onFragmentClick={onFragmentClick}
+            type={type}
+            />
+        );
+    }
+        return (
+            <UserMessage 
+            content={content}
+            />
+        )
+
+}
+   

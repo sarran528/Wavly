@@ -22,3 +22,18 @@ export const MessagesContainer = ({ projectId }: Props) => {
         <div className="pt-2 pr-1">
             {messages.map((message) => (
            <MessagesCard
+            key={message.id}
+            content={message.content}
+            role={message.role}
+            fragment={message.fragment}
+            createdAt={message.createdAt}
+            isActiveFragment={false}
+            onFragmentClick={() => {}}
+            type={message.type}
+            />
+          ))}
+        </div>
+     </div>
+    </div>
+    );
+};

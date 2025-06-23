@@ -25,3 +25,21 @@ export const ProjectView = ({ projectId }: Props) => {
          <Suspense fallback={<p>Loading messages...</p>}>  
         <MessagesContainer projectId={projectId}/>
          </Suspense>
+        </ResizablePanel>
+          <ResizableHandle withHandle/>
+          <ResizablePanel
+            defaultSize={65}
+            minSize={50}>
+        TODO: preview   
+          </ResizablePanel>
+        </ResizablePanelGroup>
+        
+       </div> 
+    );
+
+};
+
+
+
+
+

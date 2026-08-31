@@ -25,3 +25,20 @@ const Page = () => {
       },
     })
   );
+
+return (
+<div className="h-screen w-screen flex items-center justify-center">
+   <div className="max-w-7x1| mx-auto flex items-center flex-col gap-y-4 jusify-center">
+      <Input value={value} onChange={(e) =>setValue(e.target.value)} />
+      <Button
+            disabled={createProject.isPending}
+            onClick={() => createProject. mutate({ value: value })}
+      >
+             Submit
+      </Button>
+   </div>
+</div>
+  );
+};
+
+export default Page;

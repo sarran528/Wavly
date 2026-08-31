@@ -16,3 +16,16 @@ const Page = async ({ params }: Props) => {
   void queryClient.prefetchQuery(trpc.messages.getMany.queryOptions({
     projectId,
   }));
+  void queryClient.prefetchQuery(trpc.projects.getOne.queryOptions({
+    id: projectId,
+  }));
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <Suspense fallback={<p>Loading project...</p>}>
+      <ProjectView projectId={projectId} />
+      </Suspense>
+    </HydrationBoundary>
+  );
+}
+export default Page;
